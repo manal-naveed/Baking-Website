@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manal Bakes</title>
+  <meta name="description" content="Bake memories with us everyday!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #fffdfb;
+      --text: #222222;
+      --muted: #6b7280;
+      --primary: #d946ef; /* pinkish */
+      --accent: #f59e0b; /* amber */
+      --card: #ffffff;
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+      --radius: 18px;
+      --container: 1150px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+    img{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--container);margin:auto;padding:0 20px}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.8);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid #f0f0f0}
+    .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px}
+    .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--primary)}
+    .brand span{font-family:"Playfair Display",serif;font-size:1.25rem}
+    nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+    nav a{font-weight:600;opacity:.85}
+    nav a:hover{opacity:1;color:var(--primary)}
+
+    /* Mobile menu */
+    #nav-toggle{display:none}
+    .hamburger{display:none;gap:8px;flex-direction:column;cursor:pointer}
+    .hamburger span{height:2px;width:26px;background:#111;border-radius:2px}
+    @media (max-width: 860px){
+      nav ul{display:none}
+      .hamburger{display:flex}
+      #nav-toggle:checked ~ nav ul{display:flex;position:absolute;left:0;right:0;top:68px;flex-direction:column;background:#fff;border-bottom:1px solid #eee;padding:12px 20px}
+    }
+
+    /* Hero */
+    .hero{padding:72px 0;position:relative;overflow:hidden}
+    .hero::after{content:"";position:absolute;inset:-20% -10% auto auto;background:radial-gradient(600px 280px at 80% 20%, rgba(217,70,239,.15), transparent 60%);pointer-events:none}
+    .eyebrow{display:inline-block;padding:6px 12px;border-radius:999px;background:#fff;border:1px dashed #e9d5ff;color:#7c3aed;font-weight:600;font-size:.8rem}
+    .hero h1{font-family:"Playfair Display",serif;font-size:clamp(2rem, 3.2vw + 1rem, 3.4rem);line-height:1.1;margin:16px 0}
+    .hero p{max-width:680px;color:var(--muted);font-size:1.05rem}
+    .cta{margin-top:24px;display:flex;gap:14px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:.5rem;padding:12px 18px;border-radius:12px;font-weight:700;border:2px solid transparent;background:var(--primary);color:#fff;box-shadow:var(--shadow)}
+    .btn.secondary{background:#fff;color:#111;border-color:#eee}
+    .btn:hover{transform:translateY(-1px)}
+
+    /* Categories grid */
+    .grid{display:grid;gap:18px}
+    .grid.cols-6{grid-template-columns:repeat(6,1fr)}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    @media (max-width: 1000px){.grid.cols-6{grid-template-columns:repeat(3,1fr)}}
+    @media (max-width: 640px){.grid.cols-6,.grid.cols-3{grid-template-columns:repeat(2,1fr)}}
+    .tile{position:relative;border-radius:var(--radius);overflow:hidden;background:linear-gradient(135deg,#fff 0%,#f8fafc 100%);border:1px solid #f1f5f9}
+    .tile .img{aspect-ratio: 4 / 3; background:#f3f4f6; overflow:hidden}
+    .tile .img img{width:100%;height:100%;object-fit:cover}
+    .tile .label{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.85);backdrop-filter:blur(6px);padding:8px 12px;border-radius:999px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.06)}
+
+    /* Sections */
+    section{padding:28px 0 52px}
+    .section-title{font-size:1.4rem;font-weight:800;margin:10px 0 18px}
+
+    /* Post cards */
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    @media (max-width: 1000px){.cards{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width: 640px){.cards{grid-template-columns:1fr}}
+    .card{background:var(--card);border:1px solid #eef2f7;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+    .card .cover{aspect-ratio: 16 / 10; background:#f3f4f6}
+    .card .cover img{width:100%;height:100%;object-fit:cover}
+    .card .body{padding:16px 16px 18px}
+    .tag{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:#f8fafc;border:1px solid #e5e7eb;font-size:.78rem;font-weight:700;margin-bottom:8px}
+    .title{font-weight:800;font-size:1.05rem;margin:2px 0 6px}
+    .excerpt{color:var(--muted);font-size:.95rem}
+    .meta{margin-top:12px;color:#6b7280;font-size:.85rem}
+
+    /* About block */
+    .about{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
+    @media (max-width: 900px){.about{grid-template-columns:1fr}}
+    .about .rounded{overflow:hidden;border-radius:var(--radius);border:1px solid #eee;box-shadow:var(--shadow)}
+
+    /* Forms */
+    form{display:grid;grid-template-columns:2fr 2fr 1.4fr;gap:10px}
+    form input, form textarea{width:100%;padding:12px 14px;border:1px solid #e5e7eb;border-radius:12px;font:inherit;background:#fff}
+    form button{padding:12px 16px;border-radius:12px;border:none;background:var(--accent);color:#111;font-weight:800}
+    form .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    @media (max-width: 860px){form{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+
+    /* Footer */
+    footer{padding:34px 0 60px;border-top:1px solid #f1f5f9;color:#64748b}
+
+    /* Utilities */
+    .mt-2{margin-top:8px}.mt-3{margin-top:12px}.mt-4{margin-top:16px}.mt-5{margin-top:20px}.mt-6{margin-top:24px}
+    .center{display:flex;align-items:center;justify-content:center}
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a href="#home" class="brand" aria-label="Manal Bakes home">
+        <span class="dot" aria-hidden="true"></span>
+        <span>MBakes.</span>
+      </a>
+      <input id="nav-toggle" type="checkbox" aria-label="Toggle navigation" />
+      <label class="hamburger" for="nav-toggle" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </label>
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="home" class="container hero">
+    <span class="eyebrow">Let's BAKE Together</span>
+    <h1>Bake memories with us everyday!</h1>
+    <p>From cupcakes to breads, every bite is baked with love. Explore featured bakes, browse our latest posts, and stay in touch for new recipes and updates.</p>
+    <div class="cta">
+      <a class="btn" href="#recent">View Latest Posts</a>
+      <a class="btn secondary" href="#categories">Browse Categories</a>
+    </div>
+
+    <!-- Categories -->
+    <section id="categories" class="mt-6">
+      <div class="grid cols-6">
+        <!-- Each tile links to the section. Replace images with your own if needed. -->
+        <a class="tile" href="#recent" aria-label="Cupcakes">
+          <div class="img"><img alt="Cupcakes" src="https://images.unsplash.com/photo-1478147427282-58a87a120781?q=80&w=1200&auto=format&fit=crop" /></div>
+          <span class="label">cupcakes</span>
+        </a>
+        <a class="tile" href="#recent" aria-label="Cakes">
+          <div class="img"><img alt="Cakes" src="https://images.unsplash.com/photo-1606313564200-e75d5e30476a?q=80&w=1200&auto=format&fit=crop" /></div>
+          <span class="label">cakes</span>
+        </a>
+        <a class="tile" href="#recent" aria-label="Doughnuts">
+          <div class="img"><img alt="Doughnuts" src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?q=80&w=1200&auto=format&fit=crop" /></div>
+          <span class="label">doughnuts</span>
+        </a>
+        <a class="tile" href="#recent" aria-label="Cookies">
+          <div class="img"><img alt="Cookies" src="https://images.unsplash.com/photo-1600891964092-4316c288032e?q=80&w=1200&auto=format&fit=crop" /></div>
+          <span class="label">cookies</span>
+        </a>
+        <a class="tile" href="#recent" aria-label="Cinnamon rolls">
+          <div class="img"><img alt="Cinnamon rolls" src="https://images.unsplash.com/photo-1570197788417-0e82375c9371?q=80&w=1200&auto=format&fit=crop" /></div>
+          <span class="label">cinnamon rolls</span>
+        </a>
+        <a class="tile" href="#recent" aria-label="Breads">
+          <div class="img"><img alt="Breads" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1200&auto=format&fit=crop" /></div>
+          <span class="label">breads</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Featured Posts -->
+    <section id="featured">
+      <h2 class="section-title">Featured Posts</h2>
+      <div class="cards">
+        <article class="card">
+          <div class="cover"><img alt="Sunflower Cake" src="https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=1200&auto=format&fit=crop"/></div>
+          <div class="body">
+            <span class="tag">cakes</span>
+            <h3 class="title">Sunflower Cake</h3>
+            <p class="excerpt">A radiant masterpiece, blossoming with the warmth of summer in every slice.</p>
+            <p class="meta">by Eman Naeem · September 25, 2015</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="cover"><img alt="Banana Bread" src="https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?q=80&w=1200&auto=format&fit=crop"/></div>
+          <div class="body">
+            <span class="tag">breads</span>
+            <h3 class="title">Banana Bread</h3>
+            <p class="excerpt">A comforting classic, baked to perfection with ripe bananas and a sprinkle of nostalgia in every bite.</p>
+            <p class="meta">by Manal Naveed · September 25, 2015</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="cover"><img alt="Chocolate Chip Cookies" src="https://images.unsplash.com/photo-1548372293-2ce28025d84b?q=80&w=1200&auto=format&fit=crop"/></div>
+          <div class="body">
+            <span class="tag">cookies</span>
+            <h3 class="title">Chocolate Chip Cookies</h3>
+            <p class="excerpt">Discover the sweet symphony of flavors in every crumb with our irresistible cookies.</p>
+            <p class="meta">by Manal Naveed · September 25, 2015</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Most Recent -->
+    <section id="recent">
+      <h2 class="section-title">Most Recent</h2>
+      <div class="cards">
+        <article class="card">
+          <div class="cover"><img alt="Buttercream Cupcake" src="https://images.unsplash.com/photo-1521302200778-c2e5488d37f4?q=80&w=1200&auto=format&fit=crop"/></div>
+          <div class="body">
+            <span class="tag">cupcakes</span>
+            <h3 class="title">Butter cream cupcake</h3>
+            <p class="excerpt">A heavenly swirl of sweetness in every bite.</p>
+            <p class="meta">by Manal Naveed · 9/25/2015</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="cover"><img alt="Red Velvet Cake" src="https://images.unsplash.com/photo-1617026063779-1a6f6c89c04b?q=80&w=1200&auto=format&fit=crop"/></div>
+          <div class="body">
+            <span class="tag">cakes</span>
+            <h3 class="title">Red velvet cake</h3>
+            <p class="excerpt">Experience pure decadence—every slice is a celebration of velvety perfection.</p>
+            <p class="meta">by Eman Naeem · 9/25/2015</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="cover"><img alt="Glazed Doughnut" src="https://images.unsplash.com/photo-1483695028939-5bb13f8648b0?q=80&w=1200&auto=format&fit=crop"/></div>
+          <div class="body">
+            <span class="tag">doughnuts</span>
+            <h3 class="title">Glazed doughnut</h3>
+            <p class="excerpt">A golden delight dripping with sweetness in every bite.</p>
+            <p class="meta">by Manal Naveed · 9/25/2015</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <h2 class="section-title">We love Baking</h2>
+      <div class="about">
+        <div class="rounded">
+          <img alt="Baking kitchen" src="https://cdn.prod.website-files.com/6641d14ea449540ae82843c7/66434eb11c940aa5a76c8c5a_Perfect%20Chocolate%20Swiss%20Meringue%20Buttercream.jpg" />
+        </div>
+        <div>
+          <p>At our bakery, we believe in the transformative power of baking. Each cookie, cake, and loaf of bread tells a story of tradition, craftsmanship, and love. From the moment our ingredients come together to the first delicious bite, we're dedicated to creating memorable experiences that warm the heart and tantalize the taste buds.</p>
+          <p class="mt-3">With every recipe meticulously crafted and every batch baked to perfection, we strive to bring joy to every customer who walks through our doors. Whether it's a special occasion or just a craving for something sweet, our commitment to quality shines through in every pastry and confection we create.</p>
+          <p class="mt-3">At our core, we're not just about flour, sugar, and butter; we're about creating connections and building community. From our family recipes passed down through generations to the new flavors we dream up in our kitchen, baking is more than a job—it's our passion, and we're excited to share it with you.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2 class="section-title">Let's Connect</h2>
+      <div class="cards" style="grid-template-columns: 1.2fr .8fr; gap: 24px">
+        <div class="card" style="box-shadow:none;border:1px dashed #e5e7eb;background:linear-gradient(180deg,#fff, #fffbf7)">
+          <div class="body">
+            <h3 class="title">Connect with Us</h3>
+            <p class="excerpt">We're thrilled to hear from you! Got a burning question, a brilliant idea, or just want to say hello? We're all ears! Drop us a line at <strong>info@manal-bakes.example</strong> or give us a ring. Whether you're looking to place a custom order, inquire about our ingredients, or simply want to share your baking success stories, we're here to chat. Can't wait to hear from you!</p>
+            <div class="mt-4" style="display:flex;gap:10px;flex-wrap:wrap">
+              <a class="btn secondary" href="https://www.twitter.com" target="_blank" rel="noopener">Follow us on Twitter</a>
+              <a class="btn secondary" href="https://www.facebook.com" target="_blank" rel="noopener">Like us on Facebook</a>
+              <a class="btn secondary" href="https://www.instagram.com" target="_blank" rel="noopener">Follow us on Instagram</a>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="body">
+            <h3 class="title">Send a Request/Order</h3>
+            <form onsubmit="event.preventDefault(); this.reset(); alert('Thank you! Your submission has been received!');">
+              <div class="row">
+                <input type="text" placeholder="Name" required />
+                <input type="email" placeholder="Email Address" required />
+              </div>
+              <textarea rows="5" placeholder="Message" class="mt-3" required></textarea>
+              <button class="mt-3" type="submit">Send</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section id="newsletter">
+      <h2 class="section-title">Stay in Touch</h2>
+      <form class="container" onsubmit="event.preventDefault(); this.reset(); alert('Thank you! Your submission has been received!');">
+        <input type="email" placeholder="Enter your email" required />
+        <input type="text" placeholder="Your name (optional)" />
+        <button type="submit">Subscribe</button>
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+      <div class="brand"><span class="dot"></span><span>MBakes.</span></div>
+      <div>© <span id="year"></span> Manal Bakes. All rights reserved.</div>
+      <div style="display:flex;gap:14px"><a href="#home">Home</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+    </div>
+  </footer>
+
+  <script>
+    // Small helper for the footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
